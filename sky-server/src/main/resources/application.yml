@@ -38,6 +38,10 @@ logging:
         controller: info
 
 sky:
+  shop:
+    address: 北京市海淀区上地十街10号
+  baidu:
+    ak: ${sky.baidu.ak}
   jwt:
     # 设置jwt签名加密时使用的秘钥
     admin-secret-key: itcast
