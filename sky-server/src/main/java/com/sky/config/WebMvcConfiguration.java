@@ -107,6 +107,8 @@ public class WebMvcConfiguration extends WebMvcConfigurationSupport {
         registry.addResourceHandler("/webjars/**").addResourceLocations("classpath:/META-INF/resources/webjars/");
         //菜品/套餐图片的静态资源映射（图片放在 resources/static/images 下）
         registry.addResourceHandler("/images/**").addResourceLocations("classpath:/static/images/");
+        //WebSocket入门案例页面（resources/static/websocket.html）
+        registry.addResourceHandler("/websocket.html").addResourceLocations("classpath:/static/");
     }
 
     /**
