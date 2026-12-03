@@ -1,6 +1,7 @@
 package com.sky.mapper;
 
 import com.github.pagehelper.Page;
+import com.sky.dto.GoodsSalesDTO;
 import com.sky.dto.OrdersPageQueryDTO;
 import com.sky.entity.Orders;
 import org.apache.ibatis.annotations.Mapper;
@@ -65,5 +66,25 @@ public interface OrderMapper {
     Double sumByMap(@Param("status") Integer status,
                     @Param("begin") LocalDateTime begin,
                     @Param("end") LocalDateTime end);
+
+    /**
+     * 根据动态条件统计订单数量
+     * @param status 订单状态
+     * @param begin 开始时间
+     * @param end 结束时间
+     * @return 订单数量
+     */
+    Integer countByMap(@Param("status") Integer status,
+                       @Param("begin") LocalDateTime begin,
+                       @Param("end") LocalDateTime end);
+
+    /**
+     * 查询商品销量排名
+     * @param begin 开始时间
+     * @param end 结束时间
+     * @return 商品销量列表
+     */
+    List<GoodsSalesDTO> getSalesTop10(@Param("begin") LocalDateTime begin,
+                                      @Param("end") LocalDateTime end);
 
 }

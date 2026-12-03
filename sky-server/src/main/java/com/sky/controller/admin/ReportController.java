@@ -2,7 +2,10 @@ package com.sky.controller.admin;
 
 import com.sky.result.Result;
 import com.sky.service.ReportService;
+import com.sky.vo.OrderReportVO;
+import com.sky.vo.SalesTop10ReportVO;
 import com.sky.vo.TurnoverReportVO;
+import com.sky.vo.UserReportVO;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 import lombok.extern.slf4j.Slf4j;
@@ -28,9 +31,9 @@ public class ReportController {
     /**
      * 营业额数据统计
      *
-     * @param begin
-     * @param end
-     * @return
+     * @param begin 开始日期
+     * @param end 结束日期
+     * @return 营业额统计结果
      */
     @GetMapping("/turnoverStatistics")
     @ApiOperation("营业额数据统计")
@@ -40,6 +43,52 @@ public class ReportController {
             @DateTimeFormat(pattern = "yyyy-MM-dd")
             LocalDate end) {
         return Result.success(reportService.getTurnover(begin, end));
+    }
+
+    /**
+     * 用户数据统计
+     * @param begin 开始日期
+     * @param end 结束日期
+     * @return 用户统计结果
+     */
+    @GetMapping("/userStatistics")
+    @ApiOperation("用户数据统计")
+    public Result<UserReportVO> userStatistics(
+            @DateTimeFormat(pattern = "yyyy-MM-dd") LocalDate begin,
+            @DateTimeFormat(pattern = "yyyy-MM-dd") LocalDate end){
+
+        return Result.success(reportService.getUserStatistics(begin,end));
+    }
+
+    /**
+     * 订单数据统计
+     * @param begin 开始日期
+     * @param end 结束日期
+     * @return 订单统计结果
+     */
+    @GetMapping("/ordersStatistics")
+    @ApiOperation("订单数据统计")
+    public Result<OrderReportVO> orderStatistics(
+            @DateTimeFormat(pattern = "yyyy-MM-dd")
+            LocalDate begin,
+            @DateTimeFormat(pattern = "yyyy-MM-dd")
+            LocalDate end){
+
+        return Result.success(reportService.getOrderStatistics(begin,end));
+    }
+
+    /**
+     * 销量排名统计
+     * @param begin 开始日期
+     * @param end 结束日期
+     * @return 销量排名统计结果
+     */
+    @GetMapping("/top10")
+    @ApiOperation("销量排名统计")
+    public Result<SalesTop10ReportVO> top10(
+            @DateTimeFormat(pattern = "yyyy-MM-dd") LocalDate begin,
+            @DateTimeFormat(pattern = "yyyy-MM-dd") LocalDate end){
+        return Result.success(reportService.getSalesTop10(begin,end));
     }
 
 }
