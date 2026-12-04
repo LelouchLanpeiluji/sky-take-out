@@ -25,6 +25,14 @@ public interface SetmealMapper {
     Integer countByCategoryId(Long id);
 
     /**
+     * 根据状态统计套餐数量
+     * @param status 套餐状态：1 起售，0 停售
+     * @return 套餐数量
+     */
+    @Select("select count(id) from setmeal where status = #{status}")
+    Integer countByStatus(Integer status);
+
+    /**
      * 动态条件查询套餐
      * @param setmeal
      * @return

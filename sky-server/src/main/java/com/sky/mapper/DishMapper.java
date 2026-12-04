@@ -24,6 +24,14 @@ public interface DishMapper {
     Integer countByCategoryId(Long categoryId);
 
     /**
+     * 根据状态统计菜品数量
+     * @param status 菜品状态：1 起售，0 停售
+     * @return 菜品数量
+     */
+    @Select("select count(id) from dish where status = #{status}")
+    Integer countByStatus(Integer status);
+
+    /**
      * 插入菜品数据
      *
      * @param dish
