@@ -5,6 +5,7 @@ import com.sky.vo.SalesTop10ReportVO;
 import com.sky.vo.TurnoverReportVO;
 import com.sky.vo.UserReportVO;
 
+import javax.servlet.http.HttpServletResponse;
 import java.time.LocalDate;
 
 public interface ReportService {
@@ -40,5 +41,11 @@ public interface ReportService {
      * @return 销量排名统计结果
      */
     SalesTop10ReportVO getSalesTop10(LocalDate begin, LocalDate end);
+
+    /**
+     * 导出近30天的运营数据报表
+     * @param response 响应对象，用于将Excel文件写回客户端
+     */
+    void exportBusinessData(HttpServletResponse response);
 
 }
